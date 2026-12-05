@@ -729,6 +729,7 @@ input.invalid {
 .cert-father,
 .cert-number,
 .cert-city,
+.cert-district,
 .cert-dob,
 .cert-year {
   display: none;
@@ -780,6 +781,7 @@ input.invalid {
 
 /* City, Date of Birth and Year of Completion: only when switched on */
 .certificate.has-template.extras-on .cert-city,
+.certificate.has-template.extras-on .cert-district,
 .certificate.has-template.extras-on .cert-dob,
 .certificate.has-template.extras-on .cert-year {
   display: block;
@@ -813,7 +815,8 @@ input.invalid {
   max-width: none;
 }
 
-.lang-ur .certificate.has-template [data-field] {
+.lang-ur .certificate.has-template [data-field],
+.certificate.lang-ur.has-template [data-field] {
   line-height: 1.9;
 }
 
@@ -876,6 +879,340 @@ input.invalid {
   font-weight: 600;
   font-size: 14px;
   color: var(--navy);
+}
+
+/* =====================================================
+   BULK CERTIFICATES FROM EXCEL
+   ===================================================== */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.bulk-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  color: var(--gold-dark);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.bulk-jump:hover {
+  text-decoration: underline;
+}
+
+.bulk-section {
+  max-width: 1200px;
+  margin: 0 auto var(--space-6);
+  padding: 0 var(--space-4);
+  scroll-margin-top: 80px;
+}
+
+.bulk-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.bulk-head h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.bulk-head h2 .icon {
+  color: var(--gold-dark);
+}
+
+.bulk-head .hint {
+  max-width: 720px;
+  line-height: 1.6;
+}
+
+.bulk-head .small-button {
+  flex-shrink: 0;
+}
+
+.bulk-panel h3 {
+  margin: var(--space-5) 0 var(--space-1);
+  font-size: 16px;
+  color: var(--navy);
+}
+
+.bulk-count {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text-soft);
+}
+
+/* Drop zone (the real file input is hidden; this label opens it) */
+.drop-zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  margin: var(--space-4) 0 0;
+  padding: var(--space-5) var(--space-3);
+  border: 2px dashed #d7c193;
+  border-radius: var(--radius);
+  background-color: #fffcf5;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s, transform 0.2s;
+}
+
+.drop-zone:hover,
+.drop-zone.is-dragging {
+  border-color: var(--gold);
+  background-color: var(--gold-soft);
+}
+
+.drop-zone.is-dragging {
+  transform: scale(1.01);
+}
+
+#bulk-file:focus-visible + .drop-zone,
+.drop-zone:focus-within {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.drop-zone.is-disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.drop-icon {
+  font-size: 32px;
+  color: var(--gold-dark);
+}
+
+.drop-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.drop-sub {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-soft);
+}
+
+.message.info {
+  background-color: #f1f5fb;
+  border-left: 4px solid var(--navy-light);
+  color: var(--navy);
+}
+
+.bulk-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.bulk-file-name {
+  font-weight: 600;
+  color: var(--navy);
+  overflow-wrap: anywhere;
+}
+
+.bulk-option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.bulk-option[hidden] {
+  display: none;
+}
+
+.bulk-option label {
+  margin: 0;
+}
+
+.bulk-option select {
+  width: auto;
+  min-width: 160px;
+}
+
+/* Step 1: column matching */
+.mapping-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.map-item label {
+  margin: 0 0 6px;
+  font-size: 13px;
+}
+
+.map-item select.is-matched {
+  border-color: var(--gold);
+  background-color: #fffcf5;
+}
+
+.map-sample {
+  min-height: 18px;
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--text-soft);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Step 2: student list */
+.bulk-table-wrap {
+  max-height: 380px;
+  margin-top: var(--space-3);
+  overflow: auto;
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+}
+
+.bulk-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.bulk-table th,
+.bulk-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border-soft);
+  text-align: start;
+  white-space: nowrap;
+  unicode-bidi: plaintext; /* Urdu and English names both read correctly */
+}
+
+.bulk-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background-color: var(--tint);
+  color: var(--navy);
+  font-weight: 600;
+}
+
+.bulk-table th:first-child,
+.bulk-table td:first-child {
+  width: 44px;
+}
+
+.bulk-table input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--gold);
+  cursor: pointer;
+}
+
+.bulk-table tbody tr {
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.bulk-table tbody tr:hover {
+  background-color: #fffcf5;
+}
+
+.bulk-table tbody tr:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -2px;
+}
+
+.bulk-table tr.row-active {
+  background-color: var(--gold-soft);
+}
+
+.bulk-table tr.row-invalid {
+  color: var(--text-soft);
+  background-color: #fdf3f3;
+}
+
+.bulk-table .row-number {
+  color: var(--text-soft);
+}
+
+/* Step 3: generate + progress */
+.bulk-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: var(--space-3);
+}
+
+.bulk-actions button {
+  width: auto;
+  margin: 0;
+  padding: 12px 28px;
+}
+
+.bulk-actions button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.bulk-progress {
+  margin-top: var(--space-3);
+}
+
+.progress-track {
+  height: 10px;
+  overflow: hidden;
+  border-radius: 999px;
+  background-color: var(--border-soft);
+}
+
+.progress-fill {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-deep));
+  transition: width 0.3s var(--ease-out);
+}
+
+.progress-text {
+  margin: var(--space-2) 0 0;
+  font-size: 14px;
+  color: var(--navy);
+}
+
+/* While the PDF is being made, the rest of the editor cannot be changed */
+.editor-screen.bulk-busy .editor-toolbar,
+.editor-screen.bulk-busy .dashboard,
+.editor-screen.bulk-busy .templates-section {
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+@media (max-width: 800px) {
+  .bulk-section {
+    padding: 0 var(--space-3);
+  }
+
+  .bulk-head {
+    flex-direction: column;
+  }
 }
 
 /* =====================================================

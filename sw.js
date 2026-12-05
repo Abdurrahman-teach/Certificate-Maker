@@ -1,6 +1,6 @@
 // Service worker: lets the site open without internet after the first visit.
 // Change the version number whenever you want everyone to get fresh files at once.
-const CACHE = "certificate-maker-v1";
+const CACHE = "certificate-maker-v2";
 
 const APP_FILES = [
   "./",
@@ -14,8 +14,8 @@ const APP_FILES = [
   "icons/icon-512.png"
 ];
 
-// Outside files that never change for a given URL (fonts, the PDF library)
-const CDN_HOSTS = ["fonts.googleapis.com", "fonts.gstatic.com", "cdnjs.cloudflare.com"];
+// Outside files that never change for a given URL (fonts, the PDF and Excel libraries)
+const CDN_HOSTS = ["fonts.googleapis.com", "fonts.gstatic.com", "cdnjs.cloudflare.com", "cdn.sheetjs.com"];
 
 self.addEventListener("install", function (event) {
   event.waitUntil(

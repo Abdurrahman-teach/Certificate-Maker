@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Free Certificate Maker – Arabic, Urdu &amp; English | Download PDF</title>
-  <meta name="description" content="Make professional certificates for Deeni Madaris, schools and colleges in Arabic, Urdu and English. Upload your own design, drag text into place and download a print-ready PDF. Free, no sign-up.">
+  <meta name="description" content="Make certificates for Deeni Madaris, schools and colleges in Arabic, Urdu and English, one by one or a whole class from an Excel sheet. Print-ready PDF. Free.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://abdurrahman-teach.github.io/Certificate-Maker/">
   <meta name="theme-color" content="#14213d">
@@ -75,6 +75,7 @@
         "featureList": [
           "Upload your own PNG or JPG certificate templates",
           "Drag-and-drop text positioning",
+          "Bulk certificates for a whole class from an Excel or CSV sheet",
           "Arabic, Urdu and English with right-to-left support",
           "Download as print-ready PDF",
           "No sign-up; data stays in your browser"
@@ -99,6 +100,7 @@
           { "@type": "Question", "name": "Where are my templates saved?", "acceptedAnswer": { "@type": "Answer", "text": "In your browser's storage on this device. They are not uploaded anywhere." } },
           { "@type": "Question", "name": "Can I write in Arabic and Urdu?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Deeni Madaris supports Arabic and Urdu, and Schools / Colleges support English and Urdu, with right-to-left text." } },
           { "@type": "Question", "name": "Which image types can I upload?", "acceptedAnswer": { "@type": "Answer", "text": "PNG and JPG/JPEG. A landscape design works best." } },
+          { "@type": "Question", "name": "Can I make certificates for many students at once?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Upload an Excel (.xlsx, .xls) or CSV sheet with columns such as Name, Father Name, District and Date of Birth. Each row becomes one certificate, and all of them are saved in one PDF." } },
           { "@type": "Question", "name": "Can I print the certificate?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The PDF keeps your design, fonts and text positions, so you can print it on A4 paper or send it by email or WhatsApp." } },
           { "@type": "Question", "name": "Do I need to install anything?", "acceptedAnswer": { "@type": "Answer", "text": "No. It works in any modern browser on phone or computer. You can also add it to your home screen like an app." } }
         ]
@@ -122,6 +124,8 @@
     <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></symbol>
+    <symbol id="i-sheet" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 9v12"/><path d="M15 9v12"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></symbol>
     <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
   </svg>
 
@@ -166,6 +170,7 @@
           <li>Arabic, Urdu &amp; English (RTL ready)</li>
           <li>Upload your own certificate designs</li>
           <li>Drag-and-drop text, then download as PDF</li>
+          <li>A whole class at once from an Excel sheet</li>
         </ul>
       </div>
 
@@ -300,6 +305,10 @@
           <p>PNG and JPG/JPEG. A landscape design works best.</p>
         </details>
         <details class="faq-item reveal">
+          <summary>Can I make certificates for many students at once?</summary>
+          <p>Yes. Upload an Excel (.xlsx, .xls) or CSV sheet with columns such as Name, Father Name, District and Date of Birth. Each row becomes one certificate, and all of them are saved in one PDF.</p>
+        </details>
+        <details class="faq-item reveal">
           <summary>Can I print the certificate?</summary>
           <p>Yes. The PDF keeps your design, fonts and text positions, so you can print it on A4 paper or send it by email or WhatsApp.</p>
         </details>
@@ -368,6 +377,9 @@
             <label for="city" id="label-city">City Name</label>
             <input type="text" id="city" placeholder="" autocomplete="off">
 
+            <label for="district" id="label-district">District</label>
+            <input type="text" id="district" placeholder="" autocomplete="off">
+
             <label for="dob" id="label-dob">Date of Birth</label>
             <input type="date" id="dob">
 
@@ -399,6 +411,7 @@
             <p class="cert-date" data-field="date"><span id="out-issued-label">Issued on</span> <span id="out-date">—</span></p>
             <p class="cert-number" id="out-number" data-field="number"></p>
             <p class="cert-city" id="out-city" data-field="city"></p>
+            <p class="cert-district" id="out-district" data-field="district"></p>
             <p class="cert-dob" id="out-dob" data-field="dob"></p>
             <p class="cert-year" id="out-year" data-field="year"></p>
           </div>
@@ -418,6 +431,7 @@
               <option value="date">Issue Date</option>
               <option value="institution">Institution Name</option>
               <option value="city" class="extra-option">City Name</option>
+              <option value="district" class="extra-option">District</option>
               <option value="dob" class="extra-option">Date of Birth</option>
               <option value="year" class="extra-option">Year of Completion</option>
               <option value="title">Certificate Title</option>
@@ -466,6 +480,7 @@
 
         <p class="error-message" id="pdf-error-message" role="alert"></p>
         <button type="button" id="download-pdf" class="secondary-button">Download PDF</button>
+        <a href="#bulk-section" class="bulk-jump" dir="ltr"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-sheet"/></svg> Many students? Make all certificates from an Excel sheet</a>
       </section>
     </main>
 
@@ -497,6 +512,68 @@
         <h2>Template Gallery <span class="gallery-count" id="gallery-count"></span></h2>
         <button type="button" id="use-default" class="secondary-button small-button">Use default design</button>
         <div class="gallery" id="gallery"></div>
+      </div>
+    </section>
+
+    <!-- ===== Bulk certificates from an Excel / CSV sheet ===== -->
+    <section class="bulk-section" id="bulk-section" dir="ltr" aria-labelledby="bulk-title">
+      <div class="panel bulk-panel">
+        <div class="bulk-head">
+          <div>
+            <h2 id="bulk-title"><svg class="icon" aria-hidden="true"><use href="#i-sheet"/></svg> Bulk certificates from Excel</h2>
+            <p class="hint">Upload an Excel (.xlsx, .xls) or CSV file. Every row becomes one certificate, and all of them are saved in one PDF.
+              Anything that is not in the sheet (for example Title, Institution or Issue Date) is taken from the form above.
+              Your file stays on this device.</p>
+          </div>
+          <button type="button" id="bulk-sample" class="secondary-button small-button">Download sample sheet</button>
+        </div>
+
+        <input type="file" id="bulk-file" class="visually-hidden" accept=".xlsx,.xls,.csv,.ods,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv">
+        <label for="bulk-file" class="drop-zone" id="bulk-drop">
+          <svg class="icon drop-icon" aria-hidden="true"><use href="#i-upload"/></svg>
+          <span class="drop-title">Choose a file or drag it here</span>
+          <span class="drop-sub">.xlsx · .xls · .csv · .ods</span>
+        </label>
+
+        <p class="message" id="bulk-message" role="status"></p>
+
+        <div id="bulk-work" hidden>
+          <div class="bulk-options">
+            <span class="bulk-file-name" id="bulk-file-name"></span>
+            <div class="bulk-option" id="bulk-sheet-row" hidden>
+              <label for="bulk-sheet">Sheet</label>
+              <select id="bulk-sheet"></select>
+            </div>
+            <label class="checkbox-row bulk-option">
+              <input type="checkbox" id="bulk-header" checked>
+              <span>First row has the column names</span>
+            </label>
+          </div>
+
+          <h3>1. Match the columns</h3>
+          <p class="hint">We matched these automatically. Change any that are wrong.</p>
+          <div class="mapping-grid" id="mapping-grid"></div>
+          <p class="message" id="bulk-tip"></p>
+
+          <h3>2. Choose the students <span class="bulk-count" id="bulk-count"></span></h3>
+          <p class="hint">Click a row to see that certificate in the preview. Rows without a name are skipped.</p>
+          <div class="bulk-table-wrap">
+            <table class="bulk-table" id="bulk-table">
+              <thead></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <h3>3. Make the PDF</h3>
+          <div class="bulk-actions">
+            <button type="button" id="bulk-generate">Generate PDF</button>
+            <button type="button" id="bulk-cancel" class="secondary-button" hidden>Cancel</button>
+          </div>
+          <div class="bulk-progress" id="bulk-progress" hidden>
+            <div class="progress-track"><span class="progress-fill" id="bulk-progress-fill"></span></div>
+            <p class="progress-text" id="bulk-progress-text" aria-live="polite"></p>
+          </div>
+        </div>
       </div>
     </section>
   </div>
