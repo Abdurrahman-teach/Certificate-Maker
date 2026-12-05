@@ -1,26 +1,141 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Certificate Maker</title>
+  <title>Free Certificate Maker – Arabic, Urdu &amp; English | Download PDF</title>
+  <meta name="description" content="Make professional certificates for Deeni Madaris, schools and colleges in Arabic, Urdu and English. Upload your own design, drag text into place and download a print-ready PDF. Free, no sign-up.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://abdurrahman-teach.github.io/Certificate-Maker/">
+  <meta name="theme-color" content="#14213d">
+  <meta name="color-scheme" content="light">
 
-  <!-- Free fonts for Arabic and Urdu text -->
+  <!-- Icons + installable app (PWA) -->
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+
+  <!-- Social sharing preview (WhatsApp, Facebook, X, LinkedIn) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Certificate Maker">
+  <meta property="og:title" content="Free Certificate Maker – Arabic, Urdu &amp; English">
+  <meta property="og:description" content="Create certificates for Deeni Madaris, schools and colleges. Upload your own design and download a print-ready PDF. Free, no sign-up.">
+  <meta property="og:url" content="https://abdurrahman-teach.github.io/Certificate-Maker/">
+  <meta property="og:image" content="https://abdurrahman-teach.github.io/Certificate-Maker/icons/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Certificate Maker: create beautiful certificates in minutes">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ur_PK">
+  <meta property="og:locale:alternate" content="ar_AR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Free Certificate Maker – Arabic, Urdu &amp; English">
+  <meta name="twitter:description" content="Create certificates for Deeni Madaris, schools and colleges and download a print-ready PDF.">
+  <meta name="twitter:image" content="https://abdurrahman-teach.github.io/Certificate-Maker/icons/og-image.png">
+
+  <!-- Fonts: loaded without blocking the page (text shows at once, fonts swap in) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;700&family=Amiri:wght@400;700&display=swap" media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;700&family=Amiri:wght@400;700&display=swap">
+  </noscript>
 
   <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="script.js" defer></script>
+
+  <!-- Structured data for Google (schema.org) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://abdurrahman-teach.github.io/Certificate-Maker/#website",
+        "url": "https://abdurrahman-teach.github.io/Certificate-Maker/",
+        "name": "Certificate Maker",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://abdurrahman-teach.github.io/Certificate-Maker/#app",
+        "name": "Certificate Maker",
+        "url": "https://abdurrahman-teach.github.io/Certificate-Maker/",
+        "description": "Free online certificate maker for Deeni Madaris, schools and colleges in Arabic, Urdu and English, with your own templates and print-ready PDF download.",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Any (runs in the web browser)",
+        "browserRequirements": "Requires JavaScript",
+        "inLanguage": ["en", "ur", "ar"],
+        "isAccessibleForFree": true,
+        "image": "https://abdurrahman-teach.github.io/Certificate-Maker/icons/og-image.png",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "featureList": [
+          "Upload your own PNG or JPG certificate templates",
+          "Drag-and-drop text positioning",
+          "Arabic, Urdu and English with right-to-left support",
+          "Download as print-ready PDF",
+          "No sign-up; data stays in your browser"
+        ],
+        "isPartOf": { "@id": "https://abdurrahman-teach.github.io/Certificate-Maker/#website" }
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to make a certificate online",
+        "totalTime": "PT5M",
+        "step": [
+          { "@type": "HowToStep", "position": 1, "name": "Choose your institution", "text": "Pick Deeni Madaris or Schools / Colleges." },
+          { "@type": "HowToStep", "position": 2, "name": "Fill in the details", "text": "Enter the student name, title, date and other information." },
+          { "@type": "HowToStep", "position": 3, "name": "Pick a design", "text": "Use the default design or upload your own template." },
+          { "@type": "HowToStep", "position": 4, "name": "Download PDF", "text": "Check the preview, adjust the text and download." }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "Is the certificate maker free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Everything runs in your browser, and there is no sign-up." } },
+          { "@type": "Question", "name": "Where are my templates saved?", "acceptedAnswer": { "@type": "Answer", "text": "In your browser's storage on this device. They are not uploaded anywhere." } },
+          { "@type": "Question", "name": "Can I write in Arabic and Urdu?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Deeni Madaris supports Arabic and Urdu, and Schools / Colleges support English and Urdu, with right-to-left text." } },
+          { "@type": "Question", "name": "Which image types can I upload?", "acceptedAnswer": { "@type": "Answer", "text": "PNG and JPG/JPEG. A landscape design works best." } },
+          { "@type": "Question", "name": "Can I print the certificate?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The PDF keeps your design, fonts and text positions, so you can print it on A4 paper or send it by email or WhatsApp." } },
+          { "@type": "Question", "name": "Do I need to install anything?", "acceptedAnswer": { "@type": "Answer", "text": "No. It works in any modern browser on phone or computer. You can also add it to your home screen like an app." } }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <!-- Icon set (drawn once, used with <use href="#i-...">) -->
+  <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/></symbol>
+    <symbol id="i-mosque" viewBox="0 0 24 24"><path d="M12 3v2"/><path d="M7 11a5 5 0 0 1 10 0"/><path d="M6 11h12v10H6z"/><path d="M10 21v-3a2 2 0 0 1 4 0v3"/><path d="M3 21V9l1-2 1 2v12"/><path d="M19 21V9l1-2 1 2v12"/><path d="M2 21h20"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/><path d="M22 10v6"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/></symbol>
+    <symbol id="i-move" viewBox="0 0 24 24"><path d="m5 9-3 3 3 3"/><path d="m9 5 3-3 3 3"/><path d="m15 19-3 3-3-3"/><path d="m19 9 3 3-3 3"/><path d="M2 12h20"/><path d="M12 2v20"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+  </svg>
+
   <!-- ===== Top navigation bar ===== -->
   <header class="navbar">
     <div class="nav-inner">
-      <a href="#top" class="brand nav-link">
-        <span class="brand-icon">🏅</span>
-        <h1 class="brand-name">Certificate Maker</h1>
+      <a href="#top" class="brand nav-link" aria-label="Certificate Maker home">
+        <span class="brand-icon"><svg class="icon"><use href="#i-award"/></svg></span>
+        <span class="brand-name">Certificate Maker</span>
       </a>
-      <nav class="nav-links">
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-controls="nav-links" aria-expanded="false" aria-label="Open menu">
+        <svg class="icon"><use href="#i-menu"/></svg>
+      </button>
+      <nav class="nav-links" id="nav-links" aria-label="Main">
         <a href="#get-started" class="nav-link">Create</a>
         <a href="#features" class="nav-link">Features</a>
         <a href="#steps" class="nav-link">How it works</a>
@@ -31,19 +146,20 @@
   </header>
 
   <!-- ===== SCREEN 1: landing page + choose the institution type ===== -->
-  <div id="select-screen" class="landing">
+  <main id="select-screen" class="landing">
+    <span id="main" class="anchor" tabindex="-1"></span>
 
     <!-- Hero -->
     <section class="hero" id="top">
       <div class="hero-text">
         <p class="eyebrow">Free online certificate maker</p>
-        <h2 class="hero-title">Create beautiful certificates <span class="gold-text">in minutes</span></h2>
+        <h1 class="hero-title">Create beautiful certificates <span class="gold-text">in minutes</span></h1>
         <p class="hero-subtitle">
           Design professional certificates for Deeni Madaris, schools and colleges,
           in Arabic, Urdu and English. Use your own templates and download a print-ready PDF.
         </p>
         <div class="hero-buttons">
-          <a href="#get-started" class="btn-primary">Create Your Certificate</a>
+          <a href="#get-started" class="btn-primary">Create Your Certificate <svg class="icon icon-sm"><use href="#i-arrow"/></svg></a>
           <a href="#steps" class="btn-outline">See how it works</a>
         </div>
         <ul class="hero-checks">
@@ -64,138 +180,146 @@
             <p class="mock-line"></p>
             <div class="mock-footer">
               <span>6 December 2026</span>
-              <span class="mock-seal">★</span>
+              <span class="mock-seal"><svg class="icon"><use href="#i-award"/></svg></span>
               <span>Principal</span>
             </div>
           </div>
         </div>
-        <span class="float-badge badge-top">📄 PDF ready</span>
+        <span class="float-badge badge-top"><svg class="icon icon-sm"><use href="#i-file"/></svg> PDF ready</span>
         <span class="float-badge badge-bottom" dir="rtl" lang="ur">اردو · العربية · English</span>
       </div>
     </section>
 
     <!-- Choose institution type -->
-    <section class="section" id="get-started">
-      <p class="eyebrow center">Get started</p>
-      <h2 class="section-title">Choose your institution type</h2>
-      <p class="section-subtitle">Select one to open the certificate maker made for you.</p>
+    <section class="section" id="get-started" aria-labelledby="get-started-title">
+      <p class="eyebrow center reveal">Get started</p>
+      <h2 class="section-title reveal" id="get-started-title">Choose your institution type</h2>
+      <p class="section-subtitle reveal">Select one to open the certificate maker made for you.</p>
 
       <div class="type-cards">
-        <button type="button" class="type-card" data-type="madaris">
-          <span class="type-icon">🕌</span>
+        <button type="button" class="type-card reveal" data-type="madaris">
+          <span class="type-icon" aria-hidden="true"><svg class="icon"><use href="#i-mosque"/></svg></span>
           <span class="type-name">Deeni Madaris</span>
           <span class="type-name-native" dir="rtl" lang="ur">دینی مدارس</span>
           <span class="type-languages">Arabic · Urdu</span>
-          <span class="type-go">Start creating →</span>
+          <span class="type-go">Start creating <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </button>
 
-        <button type="button" class="type-card" data-type="schools">
-          <span class="type-icon">🎓</span>
+        <button type="button" class="type-card reveal" data-type="schools" style="--delay: 1">
+          <span class="type-icon" aria-hidden="true"><svg class="icon"><use href="#i-cap"/></svg></span>
           <span class="type-name">Schools / Colleges</span>
           <span class="type-name-native" dir="rtl" lang="ur">اسکول / کالجز</span>
           <span class="type-languages">English · Urdu</span>
-          <span class="type-go">Start creating →</span>
+          <span class="type-go">Start creating <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </button>
       </div>
     </section>
 
     <!-- Features -->
-    <section class="section section-tint" id="features">
-      <p class="eyebrow center">Why use it</p>
-      <h2 class="section-title">Everything you need for professional certificates</h2>
+    <section class="section section-tint" id="features" aria-labelledby="features-title">
+      <p class="eyebrow center reveal">Why use it</p>
+      <h2 class="section-title reveal" id="features-title">Everything you need for professional certificates</h2>
 
       <div class="feature-grid">
-        <div class="feature-card">
-          <span class="feature-icon">🖼️</span>
+        <article class="feature-card reveal">
+          <span class="feature-icon" aria-hidden="true"><svg class="icon"><use href="#i-image"/></svg></span>
           <p class="eyebrow">Your own designs</p>
           <h3>Upload templates</h3>
           <p>Upload PNG or JPG certificate designs and keep them in your own gallery.</p>
-        </div>
-        <div class="feature-card">
-          <span class="feature-icon">✋</span>
+        </article>
+        <article class="feature-card reveal" style="--delay: 1">
+          <span class="feature-icon" aria-hidden="true"><svg class="icon"><use href="#i-move"/></svg></span>
           <p class="eyebrow">Easy to edit</p>
           <h3>Drag-and-drop text</h3>
           <p>Place the name, father name, date and more exactly on the blank lines.</p>
-        </div>
-        <div class="feature-card">
-          <span class="feature-icon">🌐</span>
+        </article>
+        <article class="feature-card reveal" style="--delay: 2">
+          <span class="feature-icon" aria-hidden="true"><svg class="icon"><use href="#i-globe"/></svg></span>
           <p class="eyebrow">Multi-language</p>
           <h3>Arabic, Urdu &amp; English</h3>
           <p>Right-to-left support with beautiful Naskh, Nastaliq and Amiri fonts.</p>
-        </div>
-        <div class="feature-card">
-          <span class="feature-icon">📥</span>
+        </article>
+        <article class="feature-card reveal" style="--delay: 3">
+          <span class="feature-icon" aria-hidden="true"><svg class="icon"><use href="#i-download"/></svg></span>
           <p class="eyebrow">Print ready</p>
           <h3>Download as PDF</h3>
           <p>Get a clean PDF that keeps your design, fonts and text positions.</p>
-        </div>
+        </article>
       </div>
     </section>
 
     <!-- Steps -->
-    <section class="section" id="steps">
-      <p class="eyebrow center">How it works</p>
-      <h2 class="section-title">Make a certificate in 4 easy steps</h2>
+    <section class="section" id="steps" aria-labelledby="steps-title">
+      <p class="eyebrow center reveal">How it works</p>
+      <h2 class="section-title reveal" id="steps-title">Make a certificate in 4 easy steps</h2>
 
-      <div class="steps-grid">
-        <div class="step">
-          <span class="step-number">01</span>
+      <ol class="steps-grid">
+        <li class="step reveal">
+          <span class="step-number" aria-hidden="true">01</span>
           <h3>Choose your institution</h3>
           <p>Pick Deeni Madaris or Schools / Colleges.</p>
-        </div>
-        <div class="step">
-          <span class="step-number">02</span>
+        </li>
+        <li class="step reveal" style="--delay: 1">
+          <span class="step-number" aria-hidden="true">02</span>
           <h3>Fill in the details</h3>
           <p>Enter the student name, title, date and other information.</p>
-        </div>
-        <div class="step">
-          <span class="step-number">03</span>
+        </li>
+        <li class="step reveal" style="--delay: 2">
+          <span class="step-number" aria-hidden="true">03</span>
           <h3>Pick a design</h3>
           <p>Use the default design or upload your own template.</p>
-        </div>
-        <div class="step">
-          <span class="step-number">04</span>
+        </li>
+        <li class="step reveal" style="--delay: 3">
+          <span class="step-number" aria-hidden="true">04</span>
           <h3>Download PDF</h3>
           <p>Check the preview, adjust the text and download.</p>
-        </div>
-      </div>
+        </li>
+      </ol>
     </section>
 
-    <!-- FAQ -->
-    <section class="section section-tint" id="faq">
-      <p class="eyebrow center">Questions</p>
-      <h2 class="section-title">Frequently asked questions</h2>
+    <!-- FAQ (the same questions are in the structured data above) -->
+    <section class="section section-tint" id="faq" aria-labelledby="faq-title">
+      <p class="eyebrow center reveal">Questions</p>
+      <h2 class="section-title reveal" id="faq-title">Frequently asked questions</h2>
 
       <div class="faq-list">
-        <details class="faq-item">
+        <details class="faq-item reveal">
           <summary>Is the certificate maker free?</summary>
           <p>Yes. Everything runs in your browser, and there is no sign-up.</p>
         </details>
-        <details class="faq-item">
+        <details class="faq-item reveal">
           <summary>Where are my templates saved?</summary>
           <p>In your browser's storage on this device. They are not uploaded anywhere.</p>
         </details>
-        <details class="faq-item">
+        <details class="faq-item reveal">
           <summary>Can I write in Arabic and Urdu?</summary>
           <p>Yes. Deeni Madaris supports Arabic and Urdu, and Schools / Colleges support English and Urdu, with right-to-left text.</p>
         </details>
-        <details class="faq-item">
+        <details class="faq-item reveal">
           <summary>Which image types can I upload?</summary>
           <p>PNG and JPG/JPEG. A landscape design works best.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>Can I print the certificate?</summary>
+          <p>Yes. The PDF keeps your design, fonts and text positions, so you can print it on A4 paper or send it by email or WhatsApp.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>Do I need to install anything?</summary>
+          <p>No. It works in any modern browser on phone or computer. You can also add it to your home screen like an app.</p>
         </details>
       </div>
     </section>
 
     <!-- Closing call to action -->
-    <section class="cta-band">
-      <h2>Ready to create your first certificate?</h2>
-      <p>It only takes a few minutes.</p>
-      <a href="#get-started" class="btn-gold">Create Your Certificate</a>
+    <section class="cta-band" aria-labelledby="cta-title">
+      <h2 class="reveal" id="cta-title">Ready to create your first certificate?</h2>
+      <p class="reveal">It only takes a few minutes.</p>
+      <a href="#get-started" class="btn-gold reveal">Create Your Certificate <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </section>
-  </div>
+  </main>
 
   <!-- ===== SCREEN 2: the certificate maker (shown after choosing) ===== -->
-  <div id="editor-screen" hidden>
+  <div id="editor-screen" class="editor-screen" hidden>
     <div class="editor-toolbar">
       <button type="button" id="back-button" class="back-button">← Back</button>
       <span id="type-badge" class="type-badge">Deeni Madaris</span>
@@ -212,17 +336,17 @@
 
         <form id="certificate-form" novalidate>
           <label for="recipient" id="label-recipient">Recipient Name *</label>
-          <input type="text" id="recipient" placeholder="e.g. Sarah Ahmed">
+          <input type="text" id="recipient" placeholder="e.g. Sarah Ahmed" autocomplete="off">
 
           <label for="father" id="label-father">Father Name</label>
-          <input type="text" id="father" placeholder="">
+          <input type="text" id="father" placeholder="" autocomplete="off">
           <p class="hint" dir="ltr">Father Name and Certificate Number are shown on uploaded templates.</p>
 
           <label for="institution" id="label-institution">Institution Name</label>
-          <input type="text" id="institution" placeholder="e.g. Bright Future Academy">
+          <input type="text" id="institution" placeholder="e.g. Bright Future Academy" autocomplete="organization">
 
           <label for="title" id="label-title">Certificate Title *</label>
-          <input type="text" id="title" placeholder="e.g. Certificate of Achievement">
+          <input type="text" id="title" placeholder="e.g. Certificate of Achievement" autocomplete="off">
 
           <label for="description" id="label-description">Description</label>
           <textarea id="description" rows="4" placeholder="e.g. For outstanding performance in the course."></textarea>
@@ -231,7 +355,7 @@
           <input type="date" id="date">
 
           <label for="certno" id="label-certno">Certificate Number</label>
-          <input type="text" id="certno" placeholder="">
+          <input type="text" id="certno" placeholder="" autocomplete="off">
 
           <!-- Schools / Colleges can switch these extra fields on if they want them -->
           <label class="checkbox-row" id="extra-toggle" hidden>
@@ -242,13 +366,13 @@
           <!-- Extra fields (always on for Deeni Madaris) -->
           <div id="extra-fields">
             <label for="city" id="label-city">City Name</label>
-            <input type="text" id="city" placeholder="">
+            <input type="text" id="city" placeholder="" autocomplete="off">
 
             <label for="dob" id="label-dob">Date of Birth</label>
             <input type="date" id="dob">
 
             <label for="completion" id="label-completion">Year of Completion</label>
-            <input type="text" id="completion" maxlength="12" placeholder="">
+            <input type="text" id="completion" maxlength="12" placeholder="" autocomplete="off">
           </div>
 
           <p class="error-message" id="error-message" role="alert"></p>
@@ -351,7 +475,7 @@
         <h2>Upload Template</h2>
         <form id="template-form" novalidate>
           <label for="template-name">Template Name *</label>
-          <input type="text" id="template-name" maxlength="40" placeholder="e.g. Gold Border Classic">
+          <input type="text" id="template-name" maxlength="40" placeholder="e.g. Gold Border Classic" autocomplete="off">
 
           <label for="template-category">Institution Category *</label>
           <select id="template-category">
@@ -380,13 +504,14 @@
   <!-- ===== Footer ===== -->
   <footer class="site-footer">
     <div class="footer-inner">
-      <span class="brand-name small">🏅 Certificate Maker</span>
-      <span>Made with HTML, CSS &amp; JavaScript · Your data stays in your browser</span>
+      <span class="brand-name small"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-award"/></svg> Certificate Maker</span>
+      <span class="footer-note"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-shield"/></svg> Your data stays in your browser</span>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="privacy.html">Privacy</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+        <a href="https://github.com/Abdurrahman-teach/Certificate-Maker" rel="noopener">GitHub</a>
+      </nav>
     </div>
   </footer>
-
-  <!-- html2pdf.js: a free library that turns HTML into a PDF -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-  <script src="script.js"></script>
 </body>
 </html>

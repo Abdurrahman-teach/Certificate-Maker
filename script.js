@@ -202,6 +202,9 @@ function openEditor(typeKey) {
   currentType = typeKey;
   const type = institutionTypes[typeKey];
 
+  // Start downloading the PDF tool now, so "Download PDF" is quick later
+  loadPdfLibrary().catch(function () {});
+
   // Start with a clean form each time
   form.reset();
   errorMessage.classList.remove("show");
@@ -422,6 +425,33 @@ form.addEventListener("submit", function (event) {
   }
 });
 
+// The PDF library (html2pdf.js) is big, so it is NOT loaded with the page.
+// It is fetched only when someone opens the editor or clicks Download.
+const PDF_LIBRARY_URL = "https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js";
+let pdfLibraryPromise = null;
+
+function loadPdfLibrary() {
+  if (typeof html2pdf !== "undefined") {
+    return Promise.resolve();
+  }
+  if (!pdfLibraryPromise) {
+    pdfLibraryPromise = new Promise(function (resolve, reject) {
+      const script = document.createElement("script");
+      script.src = PDF_LIBRARY_URL;
+      script.async = true;
+      script.crossOrigin = "anonymous"; // lets the offline cache keep a copy
+      script.onload = function () { resolve(); };
+      script.onerror = function () {
+        script.remove();
+        pdfLibraryPromise = null; // allow another try later
+        reject(new Error("load"));
+      };
+      document.head.appendChild(script);
+    });
+  }
+  return pdfLibraryPromise;
+}
+
 // Download PDF button
 downloadButton.addEventListener("click", function () {
   const text = t();
@@ -432,13 +462,25 @@ downloadButton.addEventListener("click", function () {
   }
   updatePreview();
 
-  // 2. Make sure the PDF library loaded (it needs internet)
-  if (typeof html2pdf === "undefined") {
-    pdfErrorMessage.textContent = text.pdfLoadError;
-    pdfErrorMessage.classList.add("show");
-    return;
-  }
+  downloadButton.disabled = true;
+  downloadButton.textContent = text.preparing;
 
+  // 2. Make sure the PDF library is loaded (it needs internet the first time)
+  loadPdfLibrary()
+    .then(function () {
+      return createPdf(text);
+    })
+    .catch(function (error) {
+      pdfErrorMessage.textContent = (error && error.message === "load") ? text.pdfLoadError : text.pdfError;
+      pdfErrorMessage.classList.add("show");
+    })
+    .finally(function () {
+      downloadButton.disabled = false;
+      downloadButton.textContent = t().download;
+    });
+});
+
+function createPdf(text) {
   // 3. Copy ONLY the certificate. Default design = A4 landscape shape;
   //    with a template = the shape of the uploaded picture.
   const ratio = selectedTemplate ? templateRatio : 1.4142;
@@ -488,10 +530,7 @@ downloadButton.addEventListener("click", function () {
   }
 
   // 6. Create the PDF, then clean up
-  downloadButton.disabled = true;
-  downloadButton.textContent = text.preparing;
-
-  html2pdf()
+  const job = html2pdf()
     .set(options)
     .from(copy)
     .toPdf()
@@ -502,17 +541,12 @@ downloadButton.addEventListener("click", function () {
         pdf.deletePage(pdf.internal.getNumberOfPages());
       }
     })
-    .save()
-    .catch(function () {
-      pdfErrorMessage.textContent = text.pdfError;
-      pdfErrorMessage.classList.add("show");
-    })
-    .finally(function () {
-      holder.remove();
-      downloadButton.disabled = false;
-      downloadButton.textContent = t().download;
-    });
-});
+    .save();
+
+  return Promise.resolve(job).finally(function () {
+    holder.remove();
+  });
+}
 
 // =====================================================
 // 9. TEMPLATE MANAGEMENT
@@ -694,6 +728,8 @@ function renderGallery() {
     thumb.className = "template-thumb";
     thumb.src = item.image;
     thumb.alt = item.name;
+    thumb.loading = "lazy";
+    thumb.decoding = "async";
 
     const info = document.createElement("div");
     info.className = "template-info";
@@ -1068,8 +1104,77 @@ extraCheckbox.addEventListener("change", function () {
 // =====================================================
 document.querySelectorAll(".nav-link").forEach(function (link) {
   link.addEventListener("click", function () {
+    setMenu(false);
     if (!editorScreen.hidden) {
       showSelectScreen();
     }
   });
 });
+
+// =====================================================
+// 13. MOBILE MENU (the ☰ button on small screens)
+// =====================================================
+const menuToggle = document.getElementById("menu-toggle");
+const navLinks = document.getElementById("nav-links");
+
+function setMenu(open) {
+  navLinks.classList.toggle("open", open);
+  menuToggle.setAttribute("aria-expanded", String(open));
+  menuToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+}
+
+menuToggle.addEventListener("click", function () {
+  setMenu(menuToggle.getAttribute("aria-expanded") !== "true");
+});
+
+// Escape or a click outside closes the menu
+document.addEventListener("keydown", function (event) {
+  if (event.key === "Escape" && navLinks.classList.contains("open")) {
+    setMenu(false);
+    menuToggle.focus();
+  }
+});
+document.addEventListener("click", function (event) {
+  if (navLinks.classList.contains("open") && !event.target.closest(".navbar")) {
+    setMenu(false);
+  }
+});
+
+// =====================================================
+// 14. SCROLL ANIMATIONS
+// Items with class "reveal" fade in when they scroll into view.
+// =====================================================
+(function setupReveal() {
+  const items = document.querySelectorAll(".reveal");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (reduceMotion || !("IntersectionObserver" in window)) {
+    items.forEach(function (item) { item.classList.add("is-visible"); });
+    return;
+  }
+
+  const observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target); // animate only once
+      }
+    });
+  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.1 });
+
+  items.forEach(function (item) { observer.observe(item); });
+})();
+
+// =====================================================
+// 15. OFFLINE SUPPORT (installable app)
+// The service worker keeps a copy of the site so it opens without internet.
+// It only works on https (or on localhost while testing).
+// =====================================================
+if ("serviceWorker" in navigator &&
+    (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js").catch(function () {
+      // Not critical: the site still works without it
+    });
+  });
+}
