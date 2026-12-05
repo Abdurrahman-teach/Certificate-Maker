@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://abdurrahman-teach.github.io/Certificate-Maker/sitemap.xml
