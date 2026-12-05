@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Certificate Maker</title>
+
+  <!-- Free fonts for Arabic and Urdu text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ===== Top navigation bar ===== -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#top" class="brand nav-link">
+        <span class="brand-icon">🏅</span>
+        <h1 class="brand-name">Certificate Maker</h1>
+      </a>
+      <nav class="nav-links">
+        <a href="#get-started" class="nav-link">Create</a>
+        <a href="#features" class="nav-link">Features</a>
+        <a href="#steps" class="nav-link">How it works</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+      </nav>
+      <a href="#get-started" class="nav-cta nav-link">Create Certificate</a>
+    </div>
+  </header>
+
+  <!-- ===== SCREEN 1: landing page + choose the institution type ===== -->
+  <div id="select-screen" class="landing">
+
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="hero-text">
+        <p class="eyebrow">Free online certificate maker</p>
+        <h2 class="hero-title">Create beautiful certificates <span class="gold-text">in minutes</span></h2>
+        <p class="hero-subtitle">
+          Design professional certificates for Deeni Madaris, schools and colleges,
+          in Arabic, Urdu and English. Use your own templates and download a print-ready PDF.
+        </p>
+        <div class="hero-buttons">
+          <a href="#get-started" class="btn-primary">Create Your Certificate</a>
+          <a href="#steps" class="btn-outline">See how it works</a>
+        </div>
+        <ul class="hero-checks">
+          <li>Arabic, Urdu &amp; English (RTL ready)</li>
+          <li>Upload your own certificate designs</li>
+          <li>Drag-and-drop text, then download as PDF</li>
+        </ul>
+      </div>
+
+      <!-- A small sample certificate made with HTML/CSS -->
+      <div class="hero-visual" aria-hidden="true">
+        <div class="mock-certificate">
+          <div class="mock-inner">
+            <p class="mock-org">Bright Future Academy</p>
+            <p class="mock-title">Certificate of Achievement</p>
+            <p class="mock-small">proudly presented to</p>
+            <p class="mock-name">Sarah Ahmed</p>
+            <p class="mock-line"></p>
+            <div class="mock-footer">
+              <span>6 December 2026</span>
+              <span class="mock-seal">★</span>
+              <span>Principal</span>
+            </div>
+          </div>
+        </div>
+        <span class="float-badge badge-top">📄 PDF ready</span>
+        <span class="float-badge badge-bottom" dir="rtl" lang="ur">اردو · العربية · English</span>
+      </div>
+    </section>
+
+    <!-- Choose institution type -->
+    <section class="section" id="get-started">
+      <p class="eyebrow center">Get started</p>
+      <h2 class="section-title">Choose your institution type</h2>
+      <p class="section-subtitle">Select one to open the certificate maker made for you.</p>
+
+      <div class="type-cards">
+        <button type="button" class="type-card" data-type="madaris">
+          <span class="type-icon">🕌</span>
+          <span class="type-name">Deeni Madaris</span>
+          <span class="type-name-native" dir="rtl" lang="ur">دینی مدارس</span>
+          <span class="type-languages">Arabic · Urdu</span>
+          <span class="type-go">Start creating →</span>
+        </button>
+
+        <button type="button" class="type-card" data-type="schools">
+          <span class="type-icon">🎓</span>
+          <span class="type-name">Schools / Colleges</span>
+          <span class="type-name-native" dir="rtl" lang="ur">اسکول / کالجز</span>
+          <span class="type-languages">English · Urdu</span>
+          <span class="type-go">Start creating →</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section section-tint" id="features">
+      <p class="eyebrow center">Why use it</p>
+      <h2 class="section-title">Everything you need for professional certificates</h2>
+
+      <div class="feature-grid">
+        <div class="feature-card">
+          <span class="feature-icon">🖼️</span>
+          <p class="eyebrow">Your own designs</p>
+          <h3>Upload templates</h3>
+          <p>Upload PNG or JPG certificate designs and keep them in your own gallery.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">✋</span>
+          <p class="eyebrow">Easy to edit</p>
+          <h3>Drag-and-drop text</h3>
+          <p>Place the name, father name, date and more exactly on the blank lines.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">🌐</span>
+          <p class="eyebrow">Multi-language</p>
+          <h3>Arabic, Urdu &amp; English</h3>
+          <p>Right-to-left support with beautiful Naskh, Nastaliq and Amiri fonts.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">📥</span>
+          <p class="eyebrow">Print ready</p>
+          <h3>Download as PDF</h3>
+          <p>Get a clean PDF that keeps your design, fonts and text positions.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Steps -->
+    <section class="section" id="steps">
+      <p class="eyebrow center">How it works</p>
+      <h2 class="section-title">Make a certificate in 4 easy steps</h2>
+
+      <div class="steps-grid">
+        <div class="step">
+          <span class="step-number">01</span>
+          <h3>Choose your institution</h3>
+          <p>Pick Deeni Madaris or Schools / Colleges.</p>
+        </div>
+        <div class="step">
+          <span class="step-number">02</span>
+          <h3>Fill in the details</h3>
+          <p>Enter the student name, title, date and other information.</p>
+        </div>
+        <div class="step">
+          <span class="step-number">03</span>
+          <h3>Pick a design</h3>
+          <p>Use the default design or upload your own template.</p>
+        </div>
+        <div class="step">
+          <span class="step-number">04</span>
+          <h3>Download PDF</h3>
+          <p>Check the preview, adjust the text and download.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section-tint" id="faq">
+      <p class="eyebrow center">Questions</p>
+      <h2 class="section-title">Frequently asked questions</h2>
+
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Is the certificate maker free?</summary>
+          <p>Yes. Everything runs in your browser, and there is no sign-up.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Where are my templates saved?</summary>
+          <p>In your browser's storage on this device. They are not uploaded anywhere.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can I write in Arabic and Urdu?</summary>
+          <p>Yes. Deeni Madaris supports Arabic and Urdu, and Schools / Colleges support English and Urdu, with right-to-left text.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Which image types can I upload?</summary>
+          <p>PNG and JPG/JPEG. A landscape design works best.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Closing call to action -->
+    <section class="cta-band">
+      <h2>Ready to create your first certificate?</h2>
+      <p>It only takes a few minutes.</p>
+      <a href="#get-started" class="btn-gold">Create Your Certificate</a>
+    </section>
+  </div>
+
+  <!-- ===== SCREEN 2: the certificate maker (shown after choosing) ===== -->
+  <div id="editor-screen" hidden>
+    <div class="editor-toolbar">
+      <button type="button" id="back-button" class="back-button">← Back</button>
+      <span id="type-badge" class="type-badge">Deeni Madaris</span>
+
+      <div class="language-switch" id="language-switch">
+        <!-- Language buttons are added by JavaScript -->
+      </div>
+    </div>
+
+    <main class="dashboard">
+      <!-- LEFT: the form -->
+      <section class="panel form-panel" id="form-panel">
+        <h2 id="form-heading">Certificate Details</h2>
+
+        <form id="certificate-form" novalidate>
+          <label for="recipient" id="label-recipient">Recipient Name *</label>
+          <input type="text" id="recipient" placeholder="e.g. Sarah Ahmed">
+
+          <label for="father" id="label-father">Father Name</label>
+          <input type="text" id="father" placeholder="">
+          <p class="hint" dir="ltr">Father Name and Certificate Number are shown on uploaded templates.</p>
+
+          <label for="institution" id="label-institution">Institution Name</label>
+          <input type="text" id="institution" placeholder="e.g. Bright Future Academy">
+
+          <label for="title" id="label-title">Certificate Title *</label>
+          <input type="text" id="title" placeholder="e.g. Certificate of Achievement">
+
+          <label for="description" id="label-description">Description</label>
+          <textarea id="description" rows="4" placeholder="e.g. For outstanding performance in the course."></textarea>
+
+          <label for="date" id="label-date">Issue Date</label>
+          <input type="date" id="date">
+
+          <label for="certno" id="label-certno">Certificate Number</label>
+          <input type="text" id="certno" placeholder="">
+
+          <!-- Schools / Colleges can switch these extra fields on if they want them -->
+          <label class="checkbox-row" id="extra-toggle" hidden>
+            <input type="checkbox" id="extra-checkbox">
+            <span id="extra-toggle-text">Add City, Date of Birth and Year of Completion</span>
+          </label>
+
+          <!-- Extra fields (always on for Deeni Madaris) -->
+          <div id="extra-fields">
+            <label for="city" id="label-city">City Name</label>
+            <input type="text" id="city" placeholder="">
+
+            <label for="dob" id="label-dob">Date of Birth</label>
+            <input type="date" id="dob">
+
+            <label for="completion" id="label-completion">Year of Completion</label>
+            <input type="text" id="completion" maxlength="12" placeholder="">
+          </div>
+
+          <p class="error-message" id="error-message" role="alert"></p>
+
+          <button type="submit" id="generate-button">Generate Certificate</button>
+        </form>
+      </section>
+
+      <!-- RIGHT: the preview -->
+      <section class="panel preview-panel" id="preview-panel">
+        <h2 id="preview-heading">Preview</h2>
+
+        <div class="certificate" id="certificate">
+          <!-- Layer 1: the background image (only used when a template is selected) -->
+          <div class="cert-bg" id="cert-bg"></div>
+          <!-- Layer 2: the text on top of the background -->
+          <div class="certificate-inner" id="text-layer">
+            <p class="cert-institution" id="out-institution" data-field="institution">Institution Name</p>
+            <h3 class="cert-title" id="out-title" data-field="title">Certificate Title</h3>
+            <p class="cert-small" id="out-presented">This certificate is proudly presented to</p>
+            <p class="cert-recipient" id="out-recipient" data-field="student">Recipient Name</p>
+            <p class="cert-father" id="out-father" data-field="father"></p>
+            <p class="cert-description" id="out-description" data-field="description">Your description will appear here.</p>
+            <p class="cert-date" data-field="date"><span id="out-issued-label">Issued on</span> <span id="out-date">—</span></p>
+            <p class="cert-number" id="out-number" data-field="number"></p>
+            <p class="cert-city" id="out-city" data-field="city"></p>
+            <p class="cert-dob" id="out-dob" data-field="dob"></p>
+            <p class="cert-year" id="out-year" data-field="year"></p>
+          </div>
+        </div>
+
+        <!-- Text Positioning Editor: shown only when a template is selected -->
+        <div class="layout-controls" id="layout-controls" dir="ltr" hidden>
+          <h3>Text Positioning Editor</h3>
+          <p class="hint">Drag any text on the certificate to move it. Or pick a field here and use the controls.</p>
+
+          <div class="control-row">
+            <label for="pos-field">Field</label>
+            <select id="pos-field">
+              <option value="student">Student Name</option>
+              <option value="father">Father Name</option>
+              <option value="number">Certificate Number</option>
+              <option value="date">Issue Date</option>
+              <option value="institution">Institution Name</option>
+              <option value="city" class="extra-option">City Name</option>
+              <option value="dob" class="extra-option">Date of Birth</option>
+              <option value="year" class="extra-option">Year of Completion</option>
+              <option value="title">Certificate Title</option>
+              <option value="description">Description</option>
+            </select>
+          </div>
+          <div class="control-row">
+            <label for="pos-size">Font size</label>
+            <input type="range" id="pos-size" min="0.8" max="8" step="0.1" value="2">
+          </div>
+          <div class="control-row">
+            <label for="pos-font">Font family</label>
+            <select id="pos-font">
+              <option value="">Default (follows language)</option>
+              <option value="'Noto Naskh Arabic', serif">Naskh (Arabic)</option>
+              <option value="'Amiri', serif">Amiri (Arabic)</option>
+              <option value="'Noto Nastaliq Urdu', serif">Nastaliq (Urdu)</option>
+              <option value="Georgia, serif">Georgia (Serif)</option>
+              <option value="'Times New Roman', serif">Times New Roman</option>
+              <option value="'Segoe UI', Arial, sans-serif">Segoe UI (Sans)</option>
+            </select>
+          </div>
+          <div class="control-row">
+            <label for="pos-align">Alignment</label>
+            <select id="pos-align">
+              <option value="left">Left</option>
+              <option value="center">Center</option>
+              <option value="right">Right</option>
+            </select>
+          </div>
+          <div class="control-row">
+            <label for="pos-color">Text color</label>
+            <input type="color" id="pos-color" value="#14213d">
+          </div>
+          <div class="control-row">
+            <label for="pos-dir">Direction</label>
+            <select id="pos-dir">
+              <option value="">Default (follows language)</option>
+              <option value="rtl">Right to left (RTL)</option>
+              <option value="ltr">Left to right (LTR)</option>
+            </select>
+          </div>
+          <p class="position-readout" id="pos-readout"></p>
+          <button type="button" id="pos-reset" class="secondary-button small-button">Reset Positions</button>
+        </div>
+
+        <p class="error-message" id="pdf-error-message" role="alert"></p>
+        <button type="button" id="download-pdf" class="secondary-button">Download PDF</button>
+      </section>
+    </main>
+
+    <!-- ===== Template management ===== -->
+    <section class="templates-section" dir="ltr">
+      <div class="panel upload-panel">
+        <h2>Upload Template</h2>
+        <form id="template-form" novalidate>
+          <label for="template-name">Template Name *</label>
+          <input type="text" id="template-name" maxlength="40" placeholder="e.g. Gold Border Classic">
+
+          <label for="template-category">Institution Category *</label>
+          <select id="template-category">
+            <option value="madaris">Deeni Madaris</option>
+            <option value="schools">Schools / Colleges</option>
+          </select>
+
+          <label for="template-file">Certificate Design (PNG or JPG) *</label>
+          <input type="file" id="template-file" accept="image/png, image/jpeg">
+
+          <p class="hint">Tip: use a landscape image (A4 landscape works best).</p>
+
+          <p class="message" id="template-message" role="alert"></p>
+          <button type="submit">Upload Template</button>
+        </form>
+      </div>
+
+      <div class="panel gallery-panel">
+        <h2>Template Gallery <span class="gallery-count" id="gallery-count"></span></h2>
+        <button type="button" id="use-default" class="secondary-button small-button">Use default design</button>
+        <div class="gallery" id="gallery"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span class="brand-name small">🏅 Certificate Maker</span>
+      <span>Made with HTML, CSS &amp; JavaScript · Your data stays in your browser</span>
+    </div>
+  </footer>
+
+  <!-- html2pdf.js: a free library that turns HTML into a PDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
